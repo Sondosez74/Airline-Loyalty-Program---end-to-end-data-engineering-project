@@ -1,0 +1,2613 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/3/2026 11:15:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-AVLUNC2"
+  DTS:CreatorName="DESKTOP-AVLUNC2\HP"
+  DTS:DTSID="{E7CF3FC5-8D0B-471F-AE66-69158DA92867}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{6D1C7C72-3D8E-4BEF-9F0D-4666EA791876}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B75A89CD-B4F4-4F5B-8B92-1F1ED72871FB}"
+      DTS:ObjectName="(localdb)\MSSQLLocalDB.Airline_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Airline_DWH;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{B75A89CD-B4F4-4F5B-8B92-1F1ED72871FB}(localdb)\MSSQLLocalDB.Airline_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E48510F0-A5FD-408E-81ED-E32235D81598}"
+      DTS:ObjectName="(localdb)\MSSQLLocalDB.Airline_STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Airline_STG;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{E48510F0-A5FD-408E-81ED-E32235D81598}(localdb)\MSSQLLocalDB.Airline_STG;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_Customer_Source]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{FC2B80B9-CC94-4F72-98D8-15AFBFDF00FA}"
+      DTS:ObjectName="FF_Customer_Source">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\HP\Desktop\New folder (3)\Customer Loyalty History.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Loyalty Number"
+              DTS:DTSID="{63B6312A-FE86-4A97-967B-A21C79EF5CBA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Country"
+              DTS:DTSID="{F929A1CE-21D0-45AC-AB12-47F28184F245}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Province"
+              DTS:DTSID="{DB1BDAC9-F3EE-4460-A56B-FE774645D974}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="City"
+              DTS:DTSID="{4E725FEC-77E4-4D54-9B35-95C82AFE2F96}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Postal Code"
+              DTS:DTSID="{0C53C486-A8B1-43E8-B0C5-0E0B8A28045E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Gender"
+              DTS:DTSID="{2EEC9526-8CC0-4C72-B8D3-BF5CDD71EB29}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Education"
+              DTS:DTSID="{8DDD7B88-1D57-4B66-82B4-3EAFA896FCA8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Salary"
+              DTS:DTSID="{88DD8D39-D2BB-4884-8EA2-48936518C691}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Marital Status"
+              DTS:DTSID="{F376A267-8E76-46F1-9A33-1F824DBD6316}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Loyalty Card"
+              DTS:DTSID="{DB62D010-B436-4F7F-874A-B395F5EEF9CC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CLV"
+              DTS:DTSID="{BEF60AF9-6AD6-4C64-A957-4D395C4A3DA0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Enrollment Type"
+              DTS:DTSID="{4B6DCF9D-BDF8-4408-B340-37601D59C12D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Enrollment Year"
+              DTS:DTSID="{E0EC3C25-245B-4410-A98C-65A7773BDAFD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Enrollment Month"
+              DTS:DTSID="{60FF4B73-3947-4258-B831-BC811985710F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Cancellation Year"
+              DTS:DTSID="{7D602CF5-0804-454C-B70F-07A773786D4B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Cancellation Month"
+              DTS:DTSID="{E31F2AC8-2BD6-4E4D-8ACF-F0A75980FEDF}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_Flights_Source]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{BB046DBB-4D33-49B3-9B43-34583673FB98}"
+      DTS:ObjectName="FF_Flights_Source">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\HP\Desktop\New folder (3)\Customer Flight Activity.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Loyalty Number"
+              DTS:DTSID="{76C4F524-DE5E-4994-AD94-65DA70F59EB6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year"
+              DTS:DTSID="{5A329199-596F-4407-AE50-476C4B6E1DD1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month"
+              DTS:DTSID="{C75F059D-13FB-419B-83E7-8C7F6BFC6C87}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Total Flights"
+              DTS:DTSID="{2E94AB34-1ECD-4F46-B346-8A6FE42037A0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Distance"
+              DTS:DTSID="{FDE2DE79-1BC0-45E3-9307-EB72AFD09C54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Points Accumulated"
+              DTS:DTSID="{09968370-8B08-4B22-85A0-90B0F887431B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Points Redeemed"
+              DTS:DTSID="{04A2F80D-7855-4D6A-A53F-A268CD0AB89C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Dollar Cost Points Redeemed"
+              DTS:DTSID="{5A5EC00E-5EA5-427B-B017-4F27CA148DDE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Flight Activity"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{916B15D5-AEF8-4F92-8DAD-F0A5A2F30F01}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Flight Activity"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Flight Activity\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Loyalty Number]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Loyalty Number"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Year]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Year"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Month]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Month"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Total Flights]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Total Flights"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Total Flights]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Distance]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Distance"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Points Accumulated]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Points Accumulated"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Accumulated]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Points Redeemed]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Points Redeemed"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Redeemed]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input].Columns[Dollar Cost Points Redeemed]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Dollar Cost Points Redeemed"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Dollar Cost Points Redeemed]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]"
+                      name="Copy of Loyalty Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]"
+                      name="Copy of Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Year]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Month]"
+                      name="Copy of Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Month]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Total Flights]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Total Flights]"
+                      name="Copy of Total Flights"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Total Flights]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]"
+                      name="Copy of Distance"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Accumulated]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Accumulated]"
+                      name="Copy of Points Accumulated"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Accumulated]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Redeemed]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Redeemed]"
+                      name="Copy of Points Redeemed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Redeemed]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dollar Cost Points Redeemed]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dollar Cost Points Redeemed]"
+                      name="Copy of Dollar Cost Points Redeemed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Dollar Cost Points Redeemed]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Flight Activity\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Flight Activity\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF_Flights_Source]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF_Flights_Source]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Number]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]"
+                      name="Loyalty Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Year]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Month]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Month]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Total Flights]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Total Flights]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Total Flights]"
+                      name="Total Flights"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Distance]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Distance]"
+                      name="Distance"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Accumulated]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Points Accumulated]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Accumulated]"
+                      name="Points Accumulated"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Redeemed]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Points Redeemed]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Points Redeemed]"
+                      name="Points Redeemed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Dollar Cost Points Redeemed]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Dollar Cost Points Redeemed]"
+                      length="50"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].Columns[Dollar Cost Points Redeemed]"
+                      name="Dollar Cost Points Redeemed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Number]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Loyalty Number" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Month]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Total Flights]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Total Flights" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Distance]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Distance" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Points Accumulated]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Points Accumulated" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Points Redeemed]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Points Redeemed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Dollar Cost Points Redeemed]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Dollar Cost Points Redeemed" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Flight Activity\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[FlightActivity]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Flight Activity\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_STG]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Year]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Year"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Month]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Month"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Month]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Total Flights]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Total Flights"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Flights_Booked]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Total Flights]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Distance]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Distance"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Flight_Miles]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Distance]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Points Accumulated]"
+                      cachedDataType="r8"
+                      cachedName="Copy of Points Accumulated"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Points_Accumulated]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Accumulated]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Points Redeemed]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Points Redeemed"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Points_Redeemed]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Points Redeemed]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Dollar Cost Points Redeemed]"
+                      cachedDataType="r8"
+                      cachedName="Copy of Dollar Cost Points Redeemed"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dollar_Cost_Points_Redeemed]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Dollar Cost Points Redeemed]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Loyalty Number]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Loyalty Number"
+                      externalMetadataColumnId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Number]"
+                      lineageId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Number]"
+                      dataType="i4"
+                      name="Loyalty_Number" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      dataType="i4"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Month]"
+                      dataType="i4"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Flights_Booked]"
+                      dataType="i4"
+                      name="Flights_Booked" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Flight_Miles]"
+                      dataType="i4"
+                      name="Flight_Miles" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Points_Accumulated]"
+                      dataType="r8"
+                      name="Points_Accumulated" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Points_Redeemed]"
+                      dataType="i4"
+                      name="Points_Redeemed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dollar_Cost_Points_Redeemed]"
+                      dataType="r8"
+                      name="Dollar_Cost_Points_Redeemed" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Flight Activity\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Flight Activity\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Flight Activity\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Flight Activity.Paths[Data Conversion Output]"
+              endId="Package\DFT - Load Flight Activity\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT - Load Flight Activity\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT - Load Flight Activity.Paths[Flat File Source Output]"
+              endId="Package\DFT - Load Flight Activity\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\DFT - Load Flight Activity\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load Loyalty History"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B4DA7566-1851-4949-A071-EF5212A27172}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load Loyalty History"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load Loyalty History\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[CLV]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CLV"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[CLV]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Salary]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Salary"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Salary]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Loyalty Number]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Loyalty Number"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Country]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Country"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Country]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Province]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Province"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Province]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[City]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="City"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[City]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Postal Code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Postal Code"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Postal Code]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Gender]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Gender"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Gender]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Education]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Education"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Education]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Marital Status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Marital Status"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Marital Status]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Loyalty Card]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Loyalty Card"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Card]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Enrollment Type]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Enrollment Type"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Type]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Enrollment Year]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Enrollment Year"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Enrollment Month]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Enrollment Month"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Month]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Cancellation Year]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Cancellation Year"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input].Columns[Cancellation Month]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Cancellation Month"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Month]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CLV]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CLV]"
+                      name="Copy of CLV"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[CLV]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Salary]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="IgnoreFailure"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Salary]"
+                      name="Copy of Salary"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Salary]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]"
+                      name="Copy of Loyalty Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Country]"
+                      name="Copy of Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Country]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Province]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Province]"
+                      name="Copy of Province"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Province]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of City]"
+                      name="Copy of City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[City]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Postal Code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Postal Code]"
+                      name="Copy of Postal Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Postal Code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Gender]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Gender]"
+                      name="Copy of Gender"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Gender]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Education]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Education]"
+                      name="Copy of Education"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Education]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Marital Status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Marital Status]"
+                      name="Copy of Marital Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Marital Status]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Card]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Card]"
+                      name="Copy of Loyalty Card"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Card]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Type]"
+                      name="Copy of Enrollment Type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Type]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Year]"
+                      name="Copy of Enrollment Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Year]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Month]"
+                      name="Copy of Enrollment Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Month]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="IgnoreFailure"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Year]"
+                      name="Copy of Cancellation Year"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Year]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="IgnoreFailure"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Month]"
+                      name="Copy of Cancellation Month"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Month]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Loyalty History\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Loyalty History\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF_Customer_Source]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF_Customer_Source]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Number]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Number]"
+                      name="Loyalty Number"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
+                      name="Country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Province]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Province]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Province]"
+                      name="Province"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
+                      name="City"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Postal Code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Postal Code]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Postal Code]"
+                      name="Postal Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Gender]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Gender]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Gender]"
+                      name="Gender"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Education]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Education]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Education]"
+                      name="Education"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Salary]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Salary]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Salary]"
+                      name="Salary"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Marital Status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Marital Status]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Marital Status]"
+                      name="Marital Status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Card]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Card]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Loyalty Card]"
+                      name="Loyalty Card"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[CLV]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CLV]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[CLV]"
+                      name="CLV"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Type]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Type]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Type]"
+                      name="Enrollment Type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Year]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Year]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Year]"
+                      name="Enrollment Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Month]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Month]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Enrollment Month]"
+                      name="Enrollment Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Year]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancellation Year]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Year]"
+                      name="Cancellation Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Month]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancellation Month]"
+                      length="50"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].Columns[Cancellation Month]"
+                      name="Cancellation Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Number]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Loyalty Number" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Country" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Province]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Province" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="City" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Postal Code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Postal Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Gender]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Gender" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Education]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Education" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Salary]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Salary" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Marital Status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Marital Status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Loyalty Card]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Loyalty Card" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CLV]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CLV" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Type]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Enrollment Type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Year]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Enrollment Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Enrollment Month]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Enrollment Month" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancellation Year]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Cancellation Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Cancellation Month]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Cancellation Month" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load Loyalty History\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[LoyaltyHistory]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT STG.LoyaltyHistory.*
+FROM     STG.LoyaltyHistory</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load Loyalty History\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[(localdb)\MSSQLLocalDB.Airline_STG]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Loyalty Number]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Loyalty Number"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Number]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Number]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Country]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Country"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Country]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Province]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Province"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Province]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Province]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of City]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of City"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of City]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Postal Code]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Postal Code"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Postal_Code]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Postal Code]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Gender]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Gender"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Gender]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Gender]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Education]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Education"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Education]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Education]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Salary]"
+                      cachedDataType="r8"
+                      cachedName="Copy of Salary"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Salary]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Salary]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Marital Status]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Marital Status"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Marital_Status]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Marital Status]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Loyalty Card]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Loyalty Card"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Card]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Loyalty Card]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of CLV]"
+                      cachedDataType="r8"
+                      cachedName="Copy of CLV"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CLV]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of CLV]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Enrollment Type]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of Enrollment Type"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Type]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Type]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Enrollment Year]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Enrollment Year"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Year]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Enrollment Month]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Enrollment Month"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Month]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Enrollment Month]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Cancellation Year]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Cancellation Year"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancellation_Year]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Year]" />
+                    <inputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Cancellation Month]"
+                      cachedDataType="i4"
+                      cachedName="Copy of Cancellation Month"
+                      externalMetadataColumnId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancellation_Month]"
+                      lineageId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Cancellation Month]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Number]"
+                      dataType="i4"
+                      name="Loyalty_Number" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      dataType="wstr"
+                      length="150"
+                      name="Country" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Province]"
+                      dataType="wstr"
+                      length="150"
+                      name="Province" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="150"
+                      name="City" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Postal_Code]"
+                      dataType="wstr"
+                      length="100"
+                      name="Postal_Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Gender]"
+                      dataType="wstr"
+                      length="100"
+                      name="Gender" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Education]"
+                      dataType="wstr"
+                      length="150"
+                      name="Education" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Salary]"
+                      dataType="r8"
+                      name="Salary" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Marital_Status]"
+                      dataType="wstr"
+                      length="100"
+                      name="Marital_Status" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Loyalty_Card]"
+                      dataType="wstr"
+                      length="100"
+                      name="Loyalty_Card" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CLV]"
+                      dataType="r8"
+                      name="CLV" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Type]"
+                      dataType="wstr"
+                      length="100"
+                      name="Enrollment_Type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Year]"
+                      dataType="i4"
+                      name="Enrollment_Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Enrollment_Month]"
+                      dataType="i4"
+                      name="Enrollment_Month" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancellation_Year]"
+                      dataType="i4"
+                      name="Cancellation_Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cancellation_Month]"
+                      dataType="i4"
+                      name="Cancellation_Month" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load Loyalty History\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load Loyalty History\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load Loyalty History\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load Loyalty History.Paths[Data Conversion Output]"
+              endId="Package\DFT - Load Loyalty History\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT - Load Loyalty History\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT - Load Loyalty History.Paths[Flat File Source Output]"
+              endId="Package\DFT - Load Loyalty History\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\DFT - Load Loyalty History\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{62CADFF9-48F8-49E7-A6A4-02A8F5EA4096}"
+      DTS:From="Package\DFT - Load Loyalty History"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Load Flight Activity" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="195.2,41.6"
+          Id="Package\DFT - Load Flight Activity"
+          TopLeft="605.833300232061,92.7333326884773" />
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\DFT - Load Loyalty History"
+          TopLeft="206.666655374898,94.4666660097573" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="408.266655374898,114.399999349117">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="197.566644857163,0"
+              Start="0,0"
+              End="190.066644857163,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="190.066644857163,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load Flight Activity">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\DFT - Load Flight Activity\Flat File Source"
+          TopLeft="651.999990284443,80.999998793006" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load Flight Activity\OLE DB Destination"
+          TopLeft="595.999991118908,302.999995484948" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT - Load Flight Activity\Data Conversion"
+          TopLeft="650.999990299344,198.999997034669" />
+        <EdgeLayout
+          Id="Package\DFT - Load Flight Activity.Paths[Flat File Source Output]"
+          TopLeft="728.299990291894,122.599998793006">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76.399998241663"
+              Start="0,0"
+              End="0,68.899998241663">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.899998241663" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Flight Activity.Paths[Data Conversion Output]"
+          TopLeft="728.999990299344,240.599997034669">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-47.3999991804357,62.399998450279"
+              Start="0,0"
+              End="-47.3999991804357,54.899998450279">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.1999992251395" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.1999992251395"
+                    Point2="0,31.1999992251395"
+                    Point3="-4,31.1999992251395" />
+                  <mssgle:LineSegment
+                    End="-43.3999991804357,31.1999992251395" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-43.3999991804357,31.1999992251395"
+                    Point2="-47.3999991804357,31.1999992251395"
+                    Point3="-47.3999991804357,35.1999992251395" />
+                  <mssgle:LineSegment
+                    End="-47.3999991804357,54.899998450279" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Flight Activity\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load Loyalty History">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load Loyalty History\OLE DB Destination"
+          TopLeft="295.999983072282,283.799997899333" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\DFT - Load Loyalty History\Flat File Source"
+          TopLeft="301.666650184327,65.8666662086381" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\DFT - Load Loyalty History\Data Conversion"
+          TopLeft="299.166650320921,168.133332164155" />
+        <EdgeLayout
+          Id="Package\DFT - Load Loyalty History.Paths[Flat File Source Output]"
+          TopLeft="377.216650252624,107.466666208638">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.6666659555169"
+              Start="0,0"
+              End="0,53.1666659555169">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.1666659555169" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load Loyalty History.Paths[Data Conversion Output]"
+          TopLeft="379.383316696602,209.733332164155">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.066665735178"
+              Start="0,0"
+              End="0,66.566665735178">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.566665735178" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load Loyalty History\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
